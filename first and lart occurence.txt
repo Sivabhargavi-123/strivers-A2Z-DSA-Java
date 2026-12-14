@@ -1,0 +1,38 @@
+class Solution {
+    public int[] searchRange(int[] nums, int target) {
+    int low=0,high=nums.length-1,k=-1,p=-1,l=0,h=nums.length-1;
+    int[] arr={-1,-1};
+    while(low<=high)
+    {
+        int mid=low+(high-low)/2;
+        if(nums[mid]==target)
+
+        {
+k=mid;
+high=mid-1;
+        }
+        else if(nums[mid]<target)
+        low=mid+1;
+    
+    else
+    high=mid-1;
+    }
+    
+    while(l<=h)
+    {
+        int m=l+(h-l)/2;
+        if(nums[m]==target)
+        {
+            p=m;
+            l=m+1;
+        }
+        else if(nums[m]<target)
+        l=m+1;
+        else
+        h=m-1;
+    }
+    arr[0]=k;
+    arr[1]=p;
+    return arr;
+    }
+}
